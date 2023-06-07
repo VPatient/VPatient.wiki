@@ -145,43 +145,83 @@ Firebase is a platform developed by Google for creating mobile and web applicati
 
 # Project Structure
 
-## lib
+<p align="center">
+    <img src="img/architecture.png" alt="Architecture of the Application"/>
+    <p align="center" style="font-weight: bold">Figure 1. Architecture of the Application</p>
+</p>
 
-This directory contains all the source code for the VPatient mobile application.
+Architecture of the application can be seen in Figure 1. Virtual Patient is a Flutter application developed using the "GetX" package. Below, we explain the key components and structure of the application:
 
-## android
+1. **Page Structure:** The application organizes each page within separate folders. Each page folder contains the view and controller of that specific page. This structure promotes modularity and maintainability of the code.
+2. **View:** Each page has a Dart file named “page_name_view.dart” that defines the user interface (UI) of the page. The view file includes the components and constructs the user interface.
+3. **Controller:** Each page also has a Dart file named “page_name_controller.dart” that represents the controller of the page. The controller manages the page's states and implements the business logic. It handles user interactions, performs data exchange, and other operations. In addition, the controller is responsible for making API calls to retrieve data from external sources. It utilizes appropriate networking libraries or methods to establish connections with APIs, send requests, and process responses. The retrieved data is then processed and made available to the view for display or further manipulation.
+4. **Dependency Injection:** The application utilizes the GetX package to enable dependency injection. Controllers are injected into their respective views, allowing easy access. This promotes code organization, proper dependency management, and enhances testability.
+5. **GetX Storage:** The application employs "GetX Storage" as a data storage solution. It allows storing data throughout the application. GetX Storage provides a simple key-value storage mechanism for storing and accessing data. For example, it can be used to store login information, preferences, or temporary data.
 
-This directory contains all the source code for the Android application.
+This architecture emphasizes modularity, ensuring well-organized and maintainable code. The use of GetX enables dependency injection, making it easier to inject controllers into views and access them. Controllers also handle API calls, enabling data retrieval from external sources and integration with backend services.
 
-## ios
+<p align="center">
+    <img src="img/folder_structure.png" alt="File structure of the application">
+    <p align="center" style="font-weight: bold">Figure 2. Folder structure of the application</p>
+</p>
 
-This directory contains all the source code for the iOS application.
+<p align="center">
+    <img src="img/example_folder.png" alt="Architecture of an example page">
+    <p align="center" style="font-weight: bold">Figure 3. Architecture of an example page</p>
+</p>
 
-## Abstractions
+## UI Layer: 
 
-This directory contains all the source code for the abstractions used in the VPatient mobile application.
+The UI layer is composed of the view files under the "screens" folder and the components under the "widget" folder. This layer focuses on presenting the user interface without incorporating any state or logic. Its primary responsibility is to define the visual representation of the application's screens and components.
 
-## Models
+1. **Screens:** Each screen in the application is represented by a separate view file located within the "screens" folder. These view files define the layout and structure of the screen's user interface. They typically consist of various widgets and components arranged in a hierarchical structure to create the desired UI. Screens are responsible for displaying data, capturing user input, and triggering appropriate actions based on user interactions. All the screens inherited from the “StatelessWidget” class.
+2. **Components:** The UI layer also includes reusable components located under the "widget" folder. These components are designed to be independent and reusable across different screens. They encapsulate specific UI elements or functionality that are commonly used throughout the application. Examples of components can include buttons, text fields, cards, or any other UI element that can be reused in multiple screens. By organizing components separately, the codebase becomes more modular and maintainable.
+3. **Styling:** The UI layer follows a styling convention where styles are maintained in a dedicated "style" folder. This approach ensures consistent visual representation throughout the application. By centralizing styles, it becomes easier to manage and update the UI's appearance. Styles can include attributes like colors, fonts, spacing, or any other visual properties. This allows for easier maintenance and customization of the UI across the entire application.
+4. **Navigation:** The navigation within the UI layer is implemented using the Get package. Get provides a simple and intuitive way to manage screen transitions and navigation. The navigation logic is typically defined within the view files using Get's navigation methods and widgets. These methods and widgets allow developers to navigate between screens, pass data, and handle routing within the application. 
+Overall, the UI layer in this architecture separates the presentation concerns from the state and logic, focusing solely on defining the user interface. It organizes screens and components under specific folders, promotes code reusability, and centralizes styling.
 
-This directory contains all the source code for the models used in the VPatient mobile application.
+Overall, the UI layer in this architecture separates the presentation concerns from the state and logic, focusing solely on defining the user interface. It organizes screens and components under specific folders, promotes code reusability, and centralizes styling.
 
-## Screens
+<p align="center">
+    <img src="img/example_screen_code.png" alt="Architecture of an example page" height="500">
+    <p align="center" style="font-weight: bold">Figure 4. Example screen code (You can zoom in the code).</p>
+</p>
 
-This directory contains all the source code for the screens used in the VPatient mobile application.
+## State Management Layer:
 
-## Style
+State Management is responsible for managing the business logic of the pages in the application. This layer ensures that the state of each page is properly managed and that the corresponding UI components are updated accordingly. The following components are involved in the State Management layer:
 
-This directory contains all the source code for the styles used in the VPatient mobile application.
+1. **Controller Files:** Controller files are created for each page and are derived from the GetxController class provided by the GetX package. These controller files act as the bridge between the view and the business logic. They handle the state of the page and implement the necessary functionality to manipulate that state. The controller files are responsible for managing the data and actions specific to the page they belong to.
+2. **Dependency Injection:** The controller files are injected into the corresponding view files to establish a connection between the UI and the business logic. This injection allows the view files to access and utilize the functionalities provided by the controller files. The injection process is typically done using the GetX package's dependency injection mechanism.
 
-## Utils
+<p align="center">
+    <img src="img/dependency_injection.png" alt="Architecture of an example page">
+    <p align="center" style="font-weight: bold">Figure 5. Dependency Injection</p>
+</p>
 
-This directory contains all the source code for the utils used in the VPatient mobile application.
+3. **State Management:** The controller files maintain the state of the pages. They store and update the necessary data required by the UI components. By updating the state in the controller, the associated UI components are automatically updated to reflect the changes. This enables a reactive UI, where any modifications to the state trigger immediate updates to the relevant UI elements.
 
-## Widgets
+<p align="center">
+    <img src="img/states.png" alt="Architecture of an example page">
+    <p align="center" style="font-weight: bold">Figure 6. States in the controller file</p>
+</p>
 
-This directory contains all the source code for the widgets used in the VPatient mobile application.
+<p align="center">
+    <img src="img/observer.png" alt="Architecture of an example page">
+    <p align="center" style="font-weight: bold">Figure 7. Observer widget to change UI according to its state</p>
+</p>
 
-# Page Structure
+4. **API Calls:** The controller files also handle API calls using the http package or any other suitable networking library. When an API call is made, the controller files send requests to the server and receive responses. The responses are typically in a raw format and need to be parsed into a structured model. The parsed data is then used to update the state of the page.
+
+<p align="center">
+    <img src="img/api_call.png" alt="Architecture of an example page">
+    <p align="center" style="font-weight: bold">Figure 8. Example API call</p>
+</p>
+
+5. **Data Binding:** Once the data is retrieved and processed, the controller files bind the relevant data to the UI components. This data binding ensures that the UI components display the updated information retrieved from the API or any other data source. By binding the data to the UI, the components reflect the current state of the application.
+
+
+# Creating New Page
 
 VPatient mobile application uses GetX for state management. The following is the page structure of the VPatient mobile application.
 
